@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Kiss Day Shivani ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff4d6d, #ff99ac);
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 50px;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+    }
+
+    .names {
+      font-size: 30px;
+      font-weight: bold;
+      margin-top: 10px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 15px 35px;
+      font-size: 20px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff2f5e;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffccd5;
+      transform: scale(1.08);
+    }
+
+    #msg {
+      margin-top: 25px;
+      font-size: 28px;
+      font-weight: bold;
+      display: none;
+      animation: pop 1s ease;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    @keyframes pop {
+      0% {transform: scale(0.2); opacity: 0;}
+      100% {transform: scale(1); opacity: 1;}
+    }
+
+    /* Slideshow */
+    .photo-box {
+      margin: 25px auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid white;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.4);
+      display: none;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: fade 2s infinite;
+    }
+
+    @keyframes fade {
+      0% {opacity: 0.5;}
+      50% {opacity: 1;}
+      100% {opacity: 0.5;}
+    }
+
+    /* Typewriter */
+    #loveText {
+      font-size: 24px;
+      margin-top: 15px;
+      font-weight: bold;
+      display: none;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+      padding: 0 10px;
+    }
+
+    /* Proposal Box */
+    #proposalBox {
+      display: none;
+      margin-top: 25px;
+    }
+
+    .question {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .choice-btn {
+      padding: 12px 25px;
+      font-size: 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 10px;
+      transition: 0.2s;
+    }
+
+    #yesBtn {
+      background: white;
+      color: #ff2f5e;
+    }
+
+    #noBtn {
+      background: black;
+      color: white;
+      position: absolute;
+    }
+
+    #finalMsg {
+      display: none;
+      font-size: 30px;
+      margin-top: 25px;
+      font-weight: bold;
+      animation: pop 1s ease;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+    }
+
+    /* Floating emojis */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-900px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Happy Kiss Day 💋❤️</h1>
+  <div class="names">Akash ❤️ Shivani</div>
+
+  <button class="btn" onclick="startSurprise()">Click For Surprise 💌</button>
+
+  <div id="msg">💋 Shivani... sending you unlimited kisses 😘❤️</div>
+
+  <!-- PHOTO SLIDESHOW -->
+  <div class="photo-box" id="photoBox">
+    <img id="photo" src="photo1.jpg" alt="Photo">
+  </div>
+
+  <div id="loveText"></div>
+
+  <!-- Proposal -->
+  <div id="proposalBox">
+    <div class="question">Shivani 💍 Will you be my forever? ❤️</div>
+    <button class="choice-btn" id="yesBtn" onclick="yesClicked()">YES 😘</button>
+    <button class="choice-btn" id="noBtn" onmouseover="moveNo()">NO 😭</button>
+  </div>
+
+  <div id="finalMsg">YAYYYY 😭❤️ Shivani, you are mine forever 💍💋</div>
+
+  <!-- Music -->
+  <audio id="song" loop>
+    <source src="udariyaan.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let photos = ["photo1.jpg", "photo2.jpg", "photo3.jpg"];
+    let index = 0;
+
+    function startSurprise() {
+      document.getElementById("msg").style.display = "block";
+      document.getElementById("photoBox").style.display = "block";
+      document.getElementById("loveText").style.display = "block";
+      document.getElementById("proposalBox").style.display = "block";
+
+      // play song
+      document.getElementById("song").play();
+
+      // emoji rain
+      setInterval(createEmoji, 200);
+
+      // slideshow
+      setInterval(changePhoto, 2500);
+
+      // typewriter
+      typeWriter("Shivani ❤️ I love you so much... You are my world 😘💋");
+    }
+
+    function changePhoto() {
+      index = (index + 1) % photos.length;
+      document.getElementById("photo").src = photos[index];
+    }
+
+    function createEmoji() {
+      const emoji = document.createElement("div");
+      emoji.classList.add("heart");
+
+      let emojis = ["💖", "💋", "😘", "❤️", "🌸", "✨"];
+      emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.fontSize = (Math.random() * 30 + 15) + "px";
+      emoji.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+      document.body.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, 5000);
+    }
+
+    function typeWriter(text) {
+      let i = 0;
+      let speed = 70;
+      document.getElementById("loveText").innerHTML = "";
+
+      function typing() {
+        if (i < text.length) {
+          document.getElementById("loveText").innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typing, speed);
+        }
+      }
+      typing();
+    }
+
+    // NO button runs away 😂
+    function moveNo() {
+      let noBtn = document.getElementById("noBtn");
+      let x = Math.random() * (window.innerWidth - 120);
+      let y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+      document.getElementById("finalMsg").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
